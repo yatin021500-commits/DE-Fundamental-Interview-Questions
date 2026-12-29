@@ -1,0 +1,12 @@
+A Surrogate Key is a system-generated, meaningless unique ID—usually a sequential integer (like 1, 2, 3) or a hash—created specifically by the data warehouse to serve as the Primary Key of a Dimension Table.
+It replaces the Natural Key (the real-world business ID from the source system, like an email, SSN, or CRM_customer_id).
+
+We use surrogate keys instead of natural keys in data warehouses for four main reasons:
+Supporting History (SCD Type 2): If a customer moves to a new city, you insert a second row for that same customer to preserve history. 
+Their natural key (C101) is now repeated, so it can't be the primary key—each historical version gets its own unique surrogate key (sk=1001, sk=1002).
+
+Combining Multiple Sources: If you merge data from two systems (like a CRM and an ERP), both might have a customer_id = 500 for completely different people. Surrogate keys prevent ID collisions.
+
+Protection from Upstream Changes: If a source application changes its ID format (say, from numbers to strings) or reuses deleted IDs, your warehouse joins stay completely unaffected.
+
+Faster Joins: Joining a billion-row Fact Table to a Dimension Table on a compact 4-byte integer surrogate key is much faster and uses less storage than joining on long text strings or multi-column composite keys.
