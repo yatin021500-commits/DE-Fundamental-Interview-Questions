@@ -1,0 +1,14 @@
+A Dimension Table is a table in a data warehouse that stores the descriptive context—the who, what, where, when, and why—for the numbers in a Fact Table. 
+If a Fact Table tells you how much was sold, the Dimension Tables tell you which customer bought it, what product it was, where the store is, and on what date.
+
+Every dimension table has two main parts:
+Primary Key (Usually a Surrogate Key): A warehouse-generated integer ID (like customer_sk) that joins to the Fact Table. We prefer surrogate keys over source-system IDs 
+so we can track historical changes cleanly and stay insulated from upstream ID changes.
+
+Descriptive Attributes: Text and categorical columns used for filtering (WHERE), grouping (GROUP BY), and labeling dashboards—such as customer_name, city, tier, product_category, or brand.
+
+Unlike fact tables, dimension tables are typically wide (many descriptive columns) and relatively short (far fewer rows than a fact table). 
+They are also usually denormalized (for example, keeping city, state, and country in the same dim_customer table) to make analytical queries simpler and faster.
+
+Finally, because business attributes change over time—like a customer moving to a new city—we manage updates using Slowly Changing Dimensions (SCD), most commonly SCD Type 1 (overwrite the old value) or
+SCD Type 2 (insert a new row with effective_from and effective_to dates to preserve history).
