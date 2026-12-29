@@ -1,0 +1,17 @@
+Slowly Changing Dimensions (SCD) are techniques used in data warehouses to manage how changes to dimension attributes—like a customer changing their city or a product changing its category—are tracked over time. In interviews and in production, Type 1 and Type 2 are the two you use 95% of the time.
+
+SCD Type 1 (Overwrite — No History):
+When an attribute changes, you simply overwrite the old value with the new one in the existing row. No history is kept.
+
+Example: A customer's name was misspelled as "Jhon" and is corrected to "John", or they update their phone number and the business only cares about the current contact info.
+
+Pros/Cons: Very simple to implement and keeps the table small, but you permanently lose historical context.
+
+SCD Type 2 (Add New Row — Full History):
+When an attribute changes, you keep the old row intact and insert a brand-new row with a new Surrogate Key and the updated value.
+To track which version was active when, you add three metadata columns: effective_from, effective_to (usually NULL or 9999-12-31 for the active row), and an is_current flag (True/False).
+
+Example: A customer moves from Mumbai to Bengaluru on July 1. Their old row is closed (effective_to = June 30, is_current = False), and a new row is inserted for Bengaluru (effective_from = July 1, is_current = True). 
+That way, Q1 sales still accurately roll up to Mumbai, while Q3 sales roll up to Bengaluru.
+
+Pros/Cons: Gives you 100% accurate historical reporting, at the cost of a larger dimension table and slightly more complex ETL (MERGE) logic.
