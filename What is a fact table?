@@ -1,0 +1,16 @@
+A Fact Table is the central table in a data warehouse (like in a Star or Snowflake Schema) that stores the measurable, quantitative events of a business—things like sales orders, payments, website clicks, or inventory counts.
+
+Every fact table has two main types of columns:
+  Foreign Keys: IDs that link to surrounding Dimension Tables (the who, what, where, and when—like customer_id, product_id, store_id, date_id).
+
+  Measures (Facts): The numeric metrics you aggregate (SUM, AVG, COUNT)—like quantity_sold, revenue, or discount_amount.
+
+Because it records every business event, a fact table is typically narrow (fewer columns) and very tall (millions or billions of rows).
+
+The most critical rule when designing a fact table is defining its Grain—meaning what a single row represents (for example, one row per product line item on an order). 
+Every metric in that table must strictly match that exact grain so aggregations never double-count.
+
+Finally, there are three main types of fact tables depending on the business process:
+Transaction Fact Table: One row per event at a point in time (e.g., an individual checkout order).
+Periodic Snapshot Fact Table: Summarizes state at fixed intervals (e.g., daily end-of-day bank balance or monthly inventory).
+Accumulating Snapshot Fact Table: Tracks a process with a clear start and end, updating the same row as milestones happen (e.g., an order moving from placed $\rightarrow$ packed $\rightarrow$ shipped $\rightarrow$ delivered).
