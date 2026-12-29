@@ -1,0 +1,13 @@
+A Snowflake Schema is an extension of the Star Schema where the Dimension Tables are normalized—meaning large dimensions are broken down into smaller, 
+related sub-dimension tables. When you draw it out, those branching sub-tables look like the arms of a snowflake.
+
+For example, in a Star Schema, dim_product holds product_name, category_name, and brand_name all in one flat table. In a Snowflake Schema, dim_product only stores a category_id and brand_id, 
+which link out to separate dim_category and dim_brand tables.
+
+The main advantage of a Snowflake Schema is reduced data redundancy and cleaner maintenance.
+If a category name changes, you update it in one single row in dim_category rather than across thousands of product rows, and you save storage space.
+
+The trade-off is slower query performance and more complex SQL. Because analytical queries now have to traverse multiple joins 
+(fact_sales $\rightarrow$ dim_product $\rightarrow$ dim_category), they are harder to read and take more compute to execute. 
+That's why in modern cloud data warehouses—where storage is cheap and compute is expensive—Star Schema is generally preferred,
+and Snowflake Schema is only used when you have huge, complex, or rapidly changing dimension hierarchies.
