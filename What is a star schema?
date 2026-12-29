@@ -1,0 +1,13 @@
+A Star Schema is the most common dimensional modeling design used in data warehouses. It gets its name because when you draw it out, it looks like a star: one central Fact Table surrounded by multiple Dimension Tables, each connected directly to the fact table by a single foreign key.
+
+For example, a central fact_sales table (holding quantity and revenue) connects directly to dim_customer, dim_product, dim_store, and dim_date.
+
+The defining characteristic of a Star Schema is that its Dimension Tables are denormalized. Instead of splitting product, category, and brand into three separate tables, you keep them all flat inside dim_product.
+
+We use Star Schema in analytics for two big reasons:
+Faster Query Performance: Because every dimension is just one join away from the fact table, analytical queries avoid deep, multi-table join chains.
+
+Simplicity for BI & Analysts: The SQL is clean, predictable, and easy for BI tools like Power BI, Tableau, or Looker to query.
+
+The main trade-off is controlled data redundancy—repeating text values like category or city names inside dimension tables—which uses slightly more storage. 
+In modern cloud data warehouses, that's a great trade-off because storage is cheap while fast query performance and simplicity are what matter most.
