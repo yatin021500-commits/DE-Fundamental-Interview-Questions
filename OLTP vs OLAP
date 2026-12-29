@@ -1,0 +1,10 @@
+OLTP and OLAP are two different types of database systems built for completely opposite jobs: running the business versus analyzing the business.
+
+OLTP (Online Transaction Processing) powers your live, day-to-day applications—like placing an order, booking a ticket, or transferring money. It handles thousands of fast, small reads and writes (INSERT, UPDATE, DELETE) at the same time.
+Because it needs to find or update a single record in milliseconds, it stores data row-by-row, uses heavily normalized tables (like 3NF) to avoid duplicate data, and enforces strict ACID transactions. Examples are PostgreSQL, MySQL, and Oracle.
+
+OLAP (Online Analytical Processing) powers reporting, BI dashboards, and trend analysis—like calculating total quarterly revenue across 100 million orders. It handles fewer queries at a time, 
+but each query scans massive amounts of historical data (SUM, AVG, GROUP BY). To make those scans fast, it stores data column-by-column (so it only reads the columns you ask for) and 
+uses denormalized schemas (like Star Schema) to minimize expensive joins. Examples are Snowflake, BigQuery, Redshift, and ClickHouse.
+
+We keep them separate because running heavy analytical queries on a live OLTP database would lock tables, spike CPU, and slow down or crash the customer-facing app. Instead, we move data from OLTP to OLAP using ETL/ELT or CDC pipelines.
