@@ -1,0 +1,20 @@
+Vertical Scaling (Scaling Up) means making a single machine more powerful by adding more CPU, RAM, or faster storage.
+
+Why use it: It is the simplest option—you don't need to rewrite your application or worry about
+distributed data consistency. That's why traditional OLTP databases like PostgreSQL and MySQL usually 
+scale vertically first.
+
+The catch: You eventually hit a hard hardware limit (there is only so much RAM you can put in one server),
+upgrading often requires downtime, it becomes very expensive at the high end, and you still have a single point 
+of failure.
+
+Horizontal Scaling (Scaling Out) means adding more machines (nodes) to a cluster and splitting the workload or
+data across them (using partitioning or sharding).
+
+Why use it: It gives you virtually unlimited scale and high availability—if one node crashes, the rest 
+of the cluster keeps running. This is how modern distributed data systems like Apache Spark, Kafka, Cassandra, and 
+Snowflake handle petabytes of data.
+
+The catch: It introduces distributed systems complexity—you now have to manage network latency, load balancing,
+data shuffling across nodes, and consistency trade-offs.
+
