@@ -1,0 +1,24 @@
+Data Locality is the principle of moving the computation to where the data lives, instead of moving massive 
+amounts of data over the network to where the computation is running. Think of it like sending a chef to the 
+farm to cook rather than shipping ten truckloads of raw produce across the country to the kitchen.
+
+In distributed data systems, network bandwidth is the slowest and most expensive bottleneck—reading from 
+local RAM or disk is orders of magnitude faster than transferring terabytes over a network.
+
+In traditional Big Data frameworks like Hadoop (HDFS) and Apache Spark, the cluster scheduler checks 
+which worker nodes already store the data blocks and tries to run tasks right on those same machines, 
+following a strict priority order:
+
+PROCESS_LOCAL: Data is already in the exact same JVM/RAM as the task (fastest).
+
+NODE_LOCAL: Data is on the same physical server's disk.
+
+RACK_LOCAL: Data is on a different server, but in the same network rack.
+
+ANY: Data is on a completely different rack (slowest, requires network transfer).
+
+One important modern nuance for interviews: In today's cloud architectures (like Snowflake, BigQuery, 
+or Spark on S3/ADLS), compute and storage are decoupled, so data doesn't sit on the worker node's local disk anymore.
+In the cloud, data locality now means two things: keeping your compute clusters in the same
+Cloud Region / Availability Zone as your object storage (to avoid slow latency and huge cross-region egress fees),
+and using local SSD/RAM caching on compute nodes to reuse hot data without re-fetching it from S3.
