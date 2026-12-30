@@ -1,0 +1,25 @@
+Fault Tolerance is the ability of a system to keep operating smoothly without losing data or crashing,
+even when one or more of its components fail—like a server dying, a hard drive corrupting, or a network
+link dropping. Think of it like a commercial airplane with multiple engines: if one engine fails mid-flight,
+the plane doesn't crash—it continues flying safely on the remaining engines.
+
+In data engineering and distributed systems (like Apache Spark, Kafka, and Snowflake), hardware failures 
+aren't rare edge cases—they are guaranteed to happen at scale. We achieve fault tolerance using four core mechanisms:
+
+Replication (Redundancy): Keeping copies of the same data across multiple nodes or availability zones 
+(e.g., Kafka replication factor of 3), so if one broker dies, another takes over immediately.
+
+Automatic Failover: Detecting a dead node via heartbeats and automatically promoting a healthy standby
+or rerouting traffic without manual intervention.
+
+Checkpointing & Lineage: In processing engines like Spark or Flink, the system tracks how data was 
+transformed (DAG lineage) or periodically saves state snapshots (checkpoints). If a worker node crashes 
+mid-job, the engine simply recomputes that lost partition on another healthy node.
+
+Retries & Dead-Letter Queues (DLQ): In pipelines, transient network blips are handled with exponential 
+backoff retries, while permanently malformed records are routed to a DLQ so one bad message never crashes
+the entire pipeline.
+
+One common interview distinction: Fault Tolerance means the system handles failures with zero 
+interruption or data loss, whereas High Availability measures the percentage of uptime (like 99.99%)—usually 
+achieved through fault-tolerant design.
