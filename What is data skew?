@@ -1,0 +1,28 @@
+Data Skew happens in distributed systems (like Apache Spark, Kafka, or sharded databases) when data is unevenly 
+distributed across partitions, causing one or a few worker nodes
+to receive a massive chunk of the data while the other nodes sit almost idle.
+
+Think of it like 10 checkout counters at a supermarket: 9 counters have 2 shoppers each, while 1 counter has 
+500 shoppers. Even though you have 10 cashiers, the entire store has to wait for that one overloaded line to finish.
+
+Why it happens:
+It usually occurs during a JOIN or GROUP BY on a column where one specific key appears way more often than 
+others—for example, millions of NULL values, a default guest_user ID, or a massive "whale" customer in an orders table.
+All rows with that same key get shuffled to the exact same partition.
+
+How you spot it:
+Your Spark job races to 99% completion in seconds, then hangs on the last 1–2 tasks (stragglers) for 30 minutes—or 
+crashes with Out-Of-Memory (OOM) errors and heavy disk spilling on a single executor.
+
+How to fix it:
+
+Salting: Add a random suffix (like key_1, key_2, ... key_10) to the skewed key to artificially break that one giant 
+partition into 10 smaller partitions processed in parallel.
+
+Broadcast Join: If you are joining a huge skewed table with a small dimension table, broadcast the small table to 
+every worker node—this eliminates the shuffle completely.
+
+Filter or Isolate NULLs: Remove or handle NULL / dummy keys before the join or aggregation.
+
+Adaptive Query Execution (AQE): In modern Spark (3.0+), enable AQE (spark.sql.adaptive.skewJoin.enabled), which 
+automatically detects skewed partitions at runtime and splits them for you.
