@@ -1,0 +1,23 @@
+Distributed Processing is the technique of splitting a massive dataset and computation into smaller chunks and 
+processing them in parallel across a cluster of multiple machines (nodes), instead of relying on one single server.
+Think of it like counting 10 million ballots: instead of one person counting for a week, you hand 100,000 ballots each
+to 100 people to count at the same time, and then add up their subtotals.
+
+Under the hood, distributed processing engines like Apache Spark, Apache Flink, Trino, and Snowflake follow a 
+simple Coordinator–Worker architecture:
+
+Split & Plan: A central coordinator (like the Spark Driver) breaks the data into partitions and divides the job 
+into parallel tasks.
+
+Parallel Execution: Worker nodes (Executors) run those tasks simultaneously on their own slices of data.
+
+Shuffle & Combine: For operations like GROUP BY or JOIN, workers exchange intermediate data across the 
+network (called a Shuffle) so matching keys land on the same node to produce the final result.
+
+We use distributed processing when data grows too large to fit into a single machine's RAM or disk—it gives 
+us horizontal scalability, faster execution, and fault tolerance (if one worker crashes, another node simply
+re-runs its task).
+
+The two biggest bottlenecks to watch out for in distributed processing are Network Shuffling
+(moving huge volumes of data between nodes is slow) and Data Skew (when one partition is much larger than the others,
+causing 99 nodes to finish in seconds while 1 node gets stuck for an hour).
