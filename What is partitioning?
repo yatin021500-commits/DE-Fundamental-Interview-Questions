@@ -1,0 +1,25 @@
+Partitioning is the technique of splitting one large logical table or dataset into smaller, 
+physically separate pieces—called partitions—based on the values of a specific column
+(most commonly a date, like order_date, or a region, like country). 
+Think of it like organizing 5 years of receipts into separate monthly folders instead of dumping them all 
+into one giant box.
+
+To the user or analyst, it still looks and queries like a single table. Under the hood, however, the database 
+or data lake stores each partition in its own physical folder or segment.
+
+We use partitioning for two big reasons:
+
+Faster Queries & Lower Cost (Partition Pruning): If you run WHERE order_date = '2026-12-30' on a
+5-year table partitioned by day, the engine completely skips the other 1,800+ days and only reads 
+that single day's folder. That slashes both query latency and cloud scan costs.
+
+Easier Data Management: Deleting old data for retention policies becomes instant—you simply drop an 
+entire old partition instead of running a slow, expensive row-by-row DELETE.
+
+The three most common strategies are Range Partitioning (by date or numeric range), List Partitioning 
+(by discrete values like country or region), and Hash Partitioning (spreading rows evenly using a hash of a 
+key like user_id).
+
+The main mistake to avoid is over-partitioning—never partition a data lake table on a high-cardinality 
+column like order_id or timestamp, because that creates millions of tiny files (the Small Files Problem) and 
+actually makes queries slower.
