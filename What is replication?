@@ -1,0 +1,25 @@
+Replication is the practice of keeping exact copies of the same data on multiple servers
+(called replicas or nodes) across a network. Think of it like keeping synchronized backup copies of an 
+important ledger in three different branches—if one branch loses power, 
+the others keep running without missing a beat.
+
+We use replication in databases and streaming systems (like PostgreSQL, Kafka, and Cassandra) 
+for three main reasons:
+
+High Availability & Fault Tolerance: If the primary server crashes, a replica can be promoted to take 
+over—preventing downtime and data loss.
+
+Read Scalability: You can route heavy SELECT queries and reporting traffic to read replicas, 
+freeing up the primary server to focus on fast writes.
+
+Lower Latency: Placing replicas in different geographic regions keeps data physically closer to users.
+
+The most common setup is Leader-Follower (Primary-Replica) replication, where all writes go to the 
+Leader and are copied to Followers. The biggest architectural trade-off is how those copies are updated:
+
+Synchronous Replication: The Leader waits for the Follower to confirm the write before telling the user "success."
+This guarantees zero data loss and strong consistency, but makes writes slower.
+
+Asynchronous Replication: The Leader confirms the write immediately and copies it to Followers in the background.
+Writes stay very fast, but you risk replication lag (reading slightly stale data) or losing the last few uncommitted
+writes if the Leader suddenly dies.
